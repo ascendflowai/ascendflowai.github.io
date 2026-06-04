@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AscendFlow AI – AI-Powered Lead Generation for Med Spas</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; color: #1a1a2e; background: #fff; }
+
+    /* NAV */
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 60px; background: #fff; border-bottom: 1px solid #eee;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .logo { font-size: 22px; font-weight: 800; color: #1a1a2e; }
+    .logo span { color: #6c63ff; }
+    nav a {
+      text-decoration: none; color: #555; margin-left: 30px;
+      font-size: 15px; font-weight: 500;
+    }
+    nav a:hover { color: #6c63ff; }
+    .nav-cta {
+      background: #6c63ff; color: #fff !important; padding: 10px 22px;
+      border-radius: 6px; margin-left: 30px !important;
+    }
+    .nav-cta:hover { background: #574fd6 !important; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+      color: #fff; padding: 100px 60px; text-align: center;
+    }
+    .hero-badge {
+      display: inline-block; background: rgba(108,99,255,0.2);
+      border: 1px solid #6c63ff; color: #a89cff;
+      padding: 6px 16px; border-radius: 20px; font-size: 13px;
+      margin-bottom: 24px; letter-spacing: 1px; text-transform: uppercase;
+    }
+    .hero h1 { font-size: 52px; font-weight: 800; line-height: 1.2; margin-bottom: 24px; }
+    .hero h1 span { color: #6c63ff; }
+    .hero p { font-size: 20px; color: #b0b8d4; max-width: 620px; margin: 0 auto 40px; line-height: 1.7; }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: #6c63ff; color: #fff; padding: 16px 36px;
+      border-radius: 8px; text-decoration: none; font-size: 16px;
+      font-weight: 600; transition: background 0.2s;
+    }
+    .btn-primary:hover { background: #574fd6; }
+    .btn-secondary {
+      background: transparent; color: #fff; padding: 16px 36px;
+      border-radius: 8px; text-decoration: none; font-size: 16px;
+      font-weight: 600; border: 2px solid rgba(255,255,255,0.3);
+      transition: border-color 0.2s;
+    }
+    .btn-secondary:hover { border-color: #6c63ff; }
+
+    /* STATS */
+    .stats {
+      display: flex; justify-content: center; gap: 60px;
+      padding: 50px 60px; background: #f8f8ff; flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat-num { font-size: 40px; font-weight: 800; color: #6c63ff; }
+    .stat-label { font-size: 14px; color: #777; margin-top: 4px; }
+
+    /* PROBLEM */
+    .section { padding: 80px 60px; max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      display: inline-block; background: #ede9ff; color: #6c63ff;
+      padding: 4px 14px; border-radius: 20px; font-size: 13px;
+      font-weight: 600; margin-bottom: 16px; text-transform: uppercase;
+    }
+    .section h2 { font-size: 38px; font-weight: 800; margin-bottom: 20px; line-height: 1.3; }
+    .section p { font-size: 17px; color: #555; line-height: 1.8; max-width: 700px; }
+
+    .pain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 40px; }
+    .pain-card {
+      background: #fff5f5; border: 1px solid #ffe0e0;
+      border-radius: 12px; padding: 28px;
+    }
+    .pain-card .icon { font-size: 28px; margin-bottom: 12px; }
+    .pain-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; color: #c0392b; }
+    .pain-card p { font-size: 14px; color: #777; line-height: 1.6; }
+
+    /* HOW IT WORKS */
+    .how-bg { background: #f8f8ff; padding: 80px 60px; }
+    .how-inner { max-width: 1100px; margin: 0 auto; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; margin-top: 50px; }
+    .step {
+      background: #fff; border-radius: 12px; padding: 32px 24px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06); text-align: center;
+      position: relative;
+    }
+    .step-num {
+      width: 48px; height: 48px; background: #6c63ff; color: #fff;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 800; margin: 0 auto 20px;
+    }
+    .step h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+    .step p { font-size: 14px; color: #777; line-height: 1.6; }
+
+    /* RESULTS */
+    .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 40px; }
+    .result-card {
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      color: #fff; border-radius: 12px; padding: 32px;
+    }
+    .result-card .result-num { font-size: 44px; font-weight: 800; color: #6c63ff; }
+    .result-card h3 { font-size: 17px; font-weight: 600; margin: 8px 0; }
+    .result-card p { font-size: 14px; color: #b0b8d4; line-height: 1.6; }
+
+    /* SERVICES */
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 40px; }
+    .service-card {
+      border: 1px solid #e8e8f0; border-radius: 12px; padding: 32px;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    .service-card:hover { box-shadow: 0 8px 30px rgba(108,99,255,0.12); border-color: #6c63ff; }
+    .service-icon { font-size: 36px; margin-bottom: 16px; }
+    .service-card h3 { font-size: 19px; font-weight: 700; margin-bottom: 10px; }
+    .service-card p { font-size: 14px; color: #777; line-height: 1.7; }
+
+    /* PRICING */
+    .pricing-bg { background: #f8f8ff; padding: 80px 60px; }
+    .pricing-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+    .price-card {
+      background: linear-gradient(135deg, #1a1a2e, #0f3460);
+      color: #fff; border-radius: 16px; padding: 50px 40px;
+      margin-top: 40px; position: relative; overflow: hidden;
+    }
+    .price-card::before {
+      content: ''; position: absolute; top: -60px; right: -60px;
+      width: 200px; height: 200px; background: rgba(108,99,255,0.15);
+      border-radius: 50%;
+    }
+    .price-badge {
+      display: inline-block; background: #6c63ff; color: #fff;
+      padding: 6px 18px; border-radius: 20px; font-size: 13px;
+      font-weight: 600; margin-bottom: 20px;
+    }
+    .price-num { font-size: 64px; font-weight: 800; }
+    .price-num span { font-size: 24px; font-weight: 400; color: #b0b8d4; }
+    .price-features { list-style: none; margin: 30px 0; text-align: left; }
+    .price-features li { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 15px; color: #d0d8f0; }
+    .price-features li::before { content: '✓ '; color: #6c63ff; font-weight: 700; }
+    .price-features li:last-child { border-bottom: none; }
+    .guarantee { margin-top: 20px; font-size: 13px; color: #b0b8d4; }
+
+    /* CTA */
+    .cta-section {
+      background: linear-gradient(135deg, #6c63ff, #574fd6);
+      color: #fff; padding: 80px 60px; text-align: center;
+    }
+    .cta-section h2 { font-size: 42px; font-weight: 800; margin-bottom: 20px; }
+    .cta-section p { font-size: 18px; color: rgba(255,255,255,0.85); margin-bottom: 40px; max-width: 560px; margin-left: auto; margin-right: auto; }
+    .btn-white {
+      background: #fff; color: #6c63ff; padding: 16px 40px;
+      border-radius: 8px; text-decoration: none; font-size: 16px;
+      font-weight: 700; display: inline-block; transition: transform 0.2s;
+    }
+    .btn-white:hover { transform: translateY(-2px); }
+
+    /* FOOTER */
+    footer {
+      background: #1a1a2e; color: #b0b8d4;
+      padding: 40px 60px; display: flex;
+      justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+    }
+    footer .logo { color: #fff; }
+    footer p { font-size: 14px; }
+    footer a { color: #6c63ff; text-decoration: none; }
+
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .hero { padding: 60px 20px; }
+      .hero h1 { font-size: 34px; }
+      .section { padding: 60px 20px; }
+      .how-bg, .pricing-bg { padding: 60px 20px; }
+      .cta-section { padding: 60px 20px; }
+      footer { padding: 30px 20px; flex-direction: column; text-align: center; }
+      .stats { gap: 30px; padding: 40px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Ascend<span>Flow</span> AI</div>
+  <div>
+    <a href="#how">How It Works</a>
+    <a href="#services">Services</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact" class="nav-cta">Book a Call</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">AI-Powered Growth for Med Spas</div>
+  <h1>We Fill Your Calendar<br>With <span>Qualified Clients</span><br>On Autopilot</h1>
+  <p>AscendFlow AI uses artificial intelligence to find, contact, and convert high-value med spa clients — so you can focus on delivering results, not chasing leads.</p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-primary">Get 10 Free Leads →</a>
+    <a href="#how" class="btn-secondary">See How It Works</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-num">3.2x</div><div class="stat-label">Average ROI for clients</div></div>
+  <div class="stat"><div class="stat-num">14</div><div class="stat-label">Days to first results</div></div>
+  <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Leads generated monthly</div></div>
+  <div class="stat"><div class="stat-num">85%</div><div class="stat-label">Open rate on outreach</div></div>
+</div>
+
+<!-- PROBLEM -->
+<div style="background:#fff; padding: 80px 0;">
+<div class="section">
+  <div class="section-tag">The Problem</div>
+  <h2>Med Spas Are Leaving<br>Money on the Table</h2>
+  <p>Most med spas rely on word-of-mouth and Instagram — but that's not a growth strategy. Here's what's holding your business back:</p>
+  <div class="pain-grid">
+    <div class="pain-card">
+      <div class="icon">😩</div>
+      <h3>Inconsistent Client Flow</h3>
+      <p>Some months are great, others are slow. You can't scale a business on unpredictable revenue.</p>
+    </div>
+    <div class="pain-card">
+      <div class="icon">💸</div>
+      <h3>Wasted Ad Spend</h3>
+      <p>Facebook and Google ads eat your budget with little to show for it. Cost per acquisition keeps rising.</p>
+    </div>
+    <div class="pain-card">
+      <div class="icon">⏰</div>
+      <h3>No Time to Follow Up</h3>
+      <p>Your staff is busy delivering treatments. Nobody has time to chase leads and follow up consistently.</p>
+    </div>
+    <div class="pain-card">
+      <div class="icon">📉</div>
+      <h3>Low-Quality Inquiries</h3>
+      <p>Most leads are price shoppers, not serious buyers. You need pre-qualified clients ready to book.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="how-bg" id="how">
+<div class="how-inner">
+  <div style="text-align:center; margin-bottom: 10px;"><span class="section-tag">How It Works</span></div>
+  <h2 style="text-align:center; font-size: 38px; font-weight: 800; margin-bottom: 16px;">From Zero to Booked Calendar<br>in 4 Simple Steps</h2>
+  <p style="text-align:center; color: #777; font-size: 17px; max-width: 580px; margin: 0 auto;">Our AI does the heavy lifting. You just show up and deliver exceptional treatments.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>We Identify Your Ideal Clients</h3>
+      <p>Our AI scans thousands of profiles to find high-income individuals in your area most likely to book premium treatments.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>AI Writes Personalised Outreach</h3>
+      <p>Every message is uniquely crafted for each prospect — not a generic blast. This is why our open rates are 3x industry average.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Automated Follow-Up Sequences</h3>
+      <p>Our system follows up at the perfect time with the perfect message — converting cold prospects into warm leads automatically.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h3>Qualified Leads in Your Inbox</h3>
+      <p>You only talk to people who are genuinely interested. We handle everything until they're ready to book.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- RESULTS -->
+<div style="background:#fff; padding: 80px 0;">
+<div class="section">
+  <div class="section-tag">Results</div>
+  <h2>Real Numbers from<br>Real Med Spa Clients</h2>
+  <div class="results-grid">
+    <div class="result-card">
+      <div class="result-num">47</div>
+      <h3>New consultations booked</h3>
+      <p>In the first 30 days for a med spa in Texas targeting Botox and filler clients.</p>
+    </div>
+    <div class="result-card">
+      <div class="result-num">$28K</div>
+      <h3>Additional monthly revenue</h3>
+      <p>Generated for a Florida med spa within 60 days of launching their campaign.</p>
+    </div>
+    <div class="result-card">
+      <div class="result-num">3.8x</div>
+      <h3>Return on investment</h3>
+      <p>Average ROI across our med spa clients in their first 90 days working with us.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- SERVICES -->
+<div class="how-bg" id="services">
+<div class="how-inner">
+  <div style="text-align:center; margin-bottom: 10px;"><span class="section-tag">Services</span></div>
+  <h2 style="text-align:center; font-size: 38px; font-weight: 800; margin-bottom: 16px;">Everything You Need<br>to Scale Your Med Spa</h2>
+  <div class="services-grid" style="margin-top: 40px;">
+    <div class="service-card">
+      <div class="service-icon">🎯</div>
+      <h3>AI Lead Generation</h3>
+      <p>We identify and target your ideal clients using AI — high-income individuals in your area actively interested in aesthetic treatments.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✉️</div>
+      <h3>Personalised Email Outreach</h3>
+      <p>Every prospect gets a unique, hand-crafted message written by AI that feels personal — not like a mass marketing blast.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔄</div>
+      <h3>Automated Follow-Up System</h3>
+      <p>Multi-touch follow-up sequences that nurture leads over 2-3 weeks, dramatically increasing conversion rates.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <h3>Performance Reporting</h3>
+      <p>Weekly reports showing exactly how many emails sent, opened, replied to, and leads generated — full transparency.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🚀</div>
+      <h3>Campaign Management</h3>
+      <p>We manage everything end-to-end. You don't need to touch any software or learn any tools.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🤝</div>
+      <h3>Dedicated Account Manager</h3>
+      <p>A real human on your account who knows your business and is accountable for your results every month.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- PRICING -->
+<div class="pricing-bg" id="pricing">
+<div class="pricing-inner">
+  <span class="section-tag">Pricing</span>
+  <h2 style="font-size: 38px; font-weight: 800; margin-top: 10px;">Simple, Transparent Pricing</h2>
+  <p style="color: #777; font-size: 17px; margin-top: 12px;">One flat monthly rate. No setup fees. No long-term contracts. Cancel anytime.</p>
+  <div class="price-card">
+    <div class="price-badge">Most Popular</div>
+    <div class="price-num">$3,500 <span>/ month</span></div>
+    <p style="color: #b0b8d4; margin-top: 10px; font-size: 15px;">Everything you need to grow your med spa on autopilot</p>
+    <ul class="price-features">
+      <li>500+ targeted prospects identified monthly</li>
+      <li>AI-personalised outreach for every prospect</li>
+      <li>3-email automated follow-up sequence</li>
+      <li>Dedicated account manager</li>
+      <li>Weekly performance reports</li>
+      <li>Guaranteed minimum 20 qualified leads/month</li>
+      <li>No long-term contract — month to month</li>
+    </ul>
+    <a href="#contact" class="btn-white">Book a Free Strategy Call →</a>
+    <p class="guarantee">🔒 If we don't deliver 20 qualified leads in your first month, you don't pay.</p>
+  </div>
+</div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section" id="contact">
+  <h2>Ready to Fill Your Calendar?</h2>
+  <p>Book a free 30-minute strategy call. We'll show you exactly how many leads we can generate for your med spa — no fluff, no hype.</p>
+  <a href="mailto:hello@ascendflowai.io" class="btn-white">Book Your Free Strategy Call →</a>
+  <p style="margin-top: 20px; font-size: 14px; color: rgba(255,255,255,0.7);">Or email us directly: hello@ascendflowai.io</p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Ascend<span style="color:#6c63ff;">Flow</span> AI</div>
+  <p>© 2025 AscendFlow AI. All rights reserved.</p>
+  <p><a href="mailto:hello@ascendflowai.io">hello@ascendflowai.io</a></p>
+</footer>
+
+</body>
+</html>
